@@ -92,6 +92,10 @@ html, body {
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
+.tab-btn[hidden] {
+  display: none !important;
+}
+
 .tab-btn:hover {
   background: #1a2238;
   color: #ffffff;
@@ -559,8 +563,9 @@ html, body {
     <div class="brand-title">LATARR <span>TV PRO</span></div>
     
     <nav class="tabs-group" id="topTabs">
-      <button class="tab-btn active" data-tab="agenda" tabindex="0">⚽ Eventos</button>
-      <button class="tab-btn" data-tab="deportes" tabindex="0">Deportes</button>
+      <!-- Oculto temporalmente (quitar hidden y volver 'agenda' en switchTab para reactivar) -->
+      <button class="tab-btn" data-tab="agenda" tabindex="-1" hidden aria-hidden="true">⚽ Eventos</button>
+      <button class="tab-btn active" data-tab="deportes" tabindex="0">Deportes</button>
       <button class="tab-btn" data-tab="cine" tabindex="0">Cine</button>
       <button class="tab-btn" data-tab="chile" tabindex="0">Chile</button>
       <button class="tab-btn" data-tab="infantil" tabindex="0">Infantil</button>
@@ -697,7 +702,7 @@ let _paisesCache = null;
 let _todosCanalesCache = null;
 let _agendaCache = null;
 let _currentItems = [];
-let _currentTab = 'agenda';
+let _currentTab = 'deportes';
 let _isInsideCountry = false;
 let _lastFocusedCardIdx = 0;
 
@@ -1207,7 +1212,7 @@ document.addEventListener('keydown', e => {
   }
 
   // NAVEGACIÓN D-PAD EN LA APLICACIÓN PRINCIPAL
-  const tabs = [...document.querySelectorAll('#topTabs .tab-btn')];
+  const tabs = [...document.querySelectorAll('#topTabs .tab-btn:not([hidden])')];
   const cards = [...document.querySelectorAll('#cardsGrid .tv-card')];
   const activeEl = document.activeElement;
 
@@ -1334,8 +1339,8 @@ window.addEventListener('load', () => {
   // Iniciar temporizador del Splash de 10s
   startSplashTimer();
 
-  // Cargar primera pestaña (Eventos deportivos)
-  switchTab('agenda');
+  // Cargar primera pestaña (Deportes mientras Eventos está oculto)
+  switchTab('deportes');
 });
 
 function toast(msg) {
